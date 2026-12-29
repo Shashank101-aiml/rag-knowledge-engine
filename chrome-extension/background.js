@@ -1,13 +1,13 @@
 const API_ENDPOINT = "http://127.0.0.1:8000/api/ingest";
 
-async function sendToDhi(url, source) {
-  console.log(`Sending ${url} to Dhi...`);
+async function sendToSmriti(url, source) {
+  console.log(`Sending ${url} to Smriti...`);
   
   // Show "Sending..." notification
   chrome.notifications.create({
     type: "basic",
-    iconUrl: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234285F4'/%3E%3Ctext x='50' y='65' font-size='40' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E",
-    title: "Dhi Second Brain",
+    iconUrl: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23f59e0b'/%3E%3Ctext x='50' y='65' font-size='40' text-anchor='middle' fill='%23070709'%3ES%3C/text%3E%3C/svg%3E",
+    title: "Smriti Second Brain",
     message: `Sending to local backend...`
   });
 
@@ -24,12 +24,12 @@ async function sendToDhi(url, source) {
     });
     
     if (response.ok) {
-      console.log("Successfully sent to Dhi");
+      console.log("Successfully sent to Smriti");
       chrome.notifications.create({
         type: "basic",
         iconUrl: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2334A853'/%3E%3Ctext x='50' y='65' font-size='40' text-anchor='middle' fill='white'%3E✓%3C/text%3E%3C/svg%3E",
         title: "Ingestion Started",
-        message: `Successfully sent URL to Dhi.`
+        message: `Successfully sent URL to Smriti.`
       });
     } else {
       const errText = await response.text();
@@ -42,12 +42,12 @@ async function sendToDhi(url, source) {
       });
     }
   } catch (error) {
-    console.error("Error communicating with local Dhi backend:", error);
+    console.error("Error communicating with local Smriti backend:", error);
     chrome.notifications.create({
       type: "basic",
       iconUrl: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23EA4335'/%3E%3Ctext x='50' y='65' font-size='40' text-anchor='middle' fill='white'%3E✗%3C/text%3E%3C/svg%3E",
       title: "Connection Error",
-      message: `Could not reach Dhi backend. Is Docker running?`
+      message: `Could not reach Smriti backend. Is Docker running?`
     });
   }
 }
@@ -60,26 +60,26 @@ chrome.sidePanel
 // 2. Set up Right-Click Context Menu
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
-    id: "send-to-dhi",
-    title: "Send to Dhi (Second Brain)",
+    id: "send-to-smriti",
+    title: "Send to Smriti (Second Brain)",
     contexts: ["link", "page"] // Shows up when right-clicking links OR the page background
   });
 });
 
 // Handle clicking the context menu item
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === "send-to-dhi") {
+  if (info.menuItemId === "send-to-smriti") {
     // If they right-clicked a specific link, use that. Otherwise use the page URL.
     const urlToSave = info.linkUrl || info.pageUrl;
     if (urlToSave && urlToSave.startsWith("http")) {
-      sendToDhi(urlToSave, "context-menu");
+      sendToSmriti(urlToSave, "context-menu");
     }
   }
 });
 
 // Handle messages from the side panel
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === "sendToDhi" && request.url) {
-    sendToDhi(request.url, "side-panel");
+  if (request.action === "sendToSmriti" && request.url) {
+    sendToSmriti(request.url, "side-panel");
   }
 });

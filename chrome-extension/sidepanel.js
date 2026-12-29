@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         queryInput.value = "";
 
         loadingIndicator.classList.remove("hidden");
-        showStatus("⏳ Dhi is thinking...", "processing");
+        showStatus("⏳ Smriti is thinking...", "processing");
         scrollToBottom();
 
         try {
@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
             addMessageWithSources(data.answer, data.sources, data.latency_ms);
 
         } catch (error) {
-            console.error("Error asking Dhi:", error);
+            console.error("Error asking Smriti:", error);
             loadingIndicator.classList.add("hidden");
             const msg = error.message.includes("Failed to fetch")
                 ? "Cannot reach backend — is Docker running on port 8000?"

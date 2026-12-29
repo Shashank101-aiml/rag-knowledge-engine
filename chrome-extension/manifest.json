@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Dhi - Second Brain",
+  "name": "Smriti - Second Brain",
   "version": "1.2.0",
-  "description": "Send links to your Second Brain and chat with Dhi.",
+  "description": "Send links to your Second Brain and chat with Smriti.",
   "permissions": [
     "activeTab",
     "tabs",
@@ -22,6 +22,6 @@
     "default_path": "dist/sidepanel.html"
   },
   "action": {
-    "default_title": "Chat with Dhi"
+    "default_title": "Chat with Smriti"
   }
 }

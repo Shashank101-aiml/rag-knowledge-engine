@@ -8,7 +8,7 @@
         "-m",
         "src.mcp_server"
       ],
-      "cwd": "C:\\Users\\aryas\\OneDrive\\Desktop\\prodRAG",
+      "cwd": "/path/to/rag-knowledge-engine",
       "env": {
         "OPENROUTER_API_KEY": "YOUR_KEY_HERE",
         "OPENSEARCH_HOST": "localhost",

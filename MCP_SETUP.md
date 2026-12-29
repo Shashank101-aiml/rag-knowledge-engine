@@ -28,7 +28,7 @@ docker compose up -d opensearch
 
 **For Claude CLI** (`~/.claude.json` or `claude mcp add`):
 ```bash
-claude mcp add second-brain --command "uv" --args "run python -m src.mcp_server" --cwd "C:\Users\aryas\OneDrive\Desktop\prodRAG"
+claude mcp add second-brain --command "uv" --args "run python -m src.mcp_server" --cwd "/path/to/rag-knowledge-engine"
 ```
 
 **For Cursor / Windsurf** — add to `.cursor/mcp.json` in your project:
@@ -38,7 +38,7 @@ claude mcp add second-brain --command "uv" --args "run python -m src.mcp_server"
     "second-brain": {
       "command": "uv",
       "args": ["run", "python", "-m", "src.mcp_server"],
-      "cwd": "C:\\Users\\aryas\\OneDrive\\Desktop\\prodRAG"
+      "cwd": "/path/to/rag-knowledge-engine"
     }
   }
 }

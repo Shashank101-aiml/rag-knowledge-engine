@@ -1,354 +1,300 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhi — Setup Guide</title>
-    <meta name="description" content="Step-by-step setup guide for Dhi — your personal local RAG Second Brain.">
+    <title>Smriti &mdash; Setup Guide</title>
+    <meta name="description" content="Step-by-step setup guide for Smriti — your personal local RAG Second Brain.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        'factory-black': '#020202',
-                        'factory-light-gray': '#eeeeee',
-                        'cool-gray': '#b8b3b0',
-                        'graphite': '#3d3a39',
-                        'code-orange': '#ef6f2e',
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0c0d11',
+                            800: '#13151b',
+                            700: '#1d2029',
+                        },
+                        saffron: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
                     },
                     fontFamily: {
-                        'serif-logo': ['"DM Serif Display"', 'serif'],
-                        'display-wide': ['"Space Grotesk"', 'sans-serif'],
-                        'mono': ['"JetBrains Mono"', 'monospace'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #020202; color: #eeeeee; font-family: 'JetBrains Mono', monospace; }
-        .code-block { background: #040404; border: 1px solid #3d3a39; }
-        .step-num { color: #ef6f2e; font-size: 9px; letter-spacing: 0.15em; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
         details > summary { list-style: none; cursor: pointer; }
         details > summary::-webkit-details-marker { display: none; }
         details[open] .chevron { transform: rotate(90deg); }
         .chevron { transition: transform 0.2s; display: inline-block; }
     </style>
 </head>
-<body class="min-h-screen">
-<div class="max-w-[1200px] mx-auto w-full min-h-screen border-x border-graphite flex flex-col bg-factory-black shadow-2xl shadow-black">
+<body class="bg-[#fafaf9] text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 antialiased selection:bg-saffron-500/25 selection:text-saffron-500 transition-colors duration-300">
 
-    <!-- Nav -->
-    <nav class="w-full border-b border-graphite grid grid-cols-6 uppercase tracking-widest text-[9px] text-cool-gray font-mono">
-        <div class="col-span-1 border-r border-graphite p-3 px-6 flex items-center">
-            <a href="index.html" class="font-serif-logo text-xl normal-case text-factory-light-gray leading-none tracking-normal hover:opacity-80 transition-opacity">DHI<br>AGENT</a>
-        </div>
-        <div class="col-span-1 border-r border-graphite p-3 px-6 flex items-center hover:text-white cursor-pointer">DOCS</div>
-        <a href="setup.html" class="col-span-1 border-r border-graphite p-3 px-6 flex items-center text-white bg-graphite">TUTORIAL</a>
-        <div class="col-span-2 border-r border-graphite p-3 px-6 flex items-center">
-            <a href="https://github.com/shashank101-aiml/rag-knowledge-engine" target="_blank" class="flex items-center gap-3 hover:text-white transition-colors w-full">
-                SOCIALS &nbsp;&nbsp;&nbsp;
-                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#fafaf9]/80 dark:bg-obsidian-950/75 border-b border-zinc-200/80 dark:border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-saffron-400 to-orange-600 flex items-center justify-center text-obsidian-950 font-serif text-lg font-bold shadow-lg shadow-saffron-500/20 group-hover:scale-105 transition-transform">
+                    &#x0938;&#x094D;
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-2xl tracking-tight text-zinc-900 dark:text-white">Smriti</span>
+                    <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500 hidden sm:inline">Setup Guide</span>
+                </div>
             </a>
-        </div>
-        <div class="col-span-1 p-3 px-6 flex items-center justify-between">
-            <span>THEME</span>
-            <div class="w-6 h-3 rounded-full border border-graphite flex items-center px-[1px]">
-                <div class="w-2 h-2 rounded-full bg-factory-light-gray"></div>
+
+            <div class="flex items-center gap-2.5">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                    &larr; Home
+                </a>
+                <button id="theme-toggle" aria-label="Toggle theme" class="p-2 rounded-lg border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="https://github.com/shashank101-aiml/rag-knowledge-engine" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-zinc-50 dark:hover:bg-white/[0.08] transition-colors">
+                    GitHub &nearr;
+                </a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Page Header -->
-    <div class="border-b border-graphite px-8 py-8">
-        <p class="text-[8px] font-mono uppercase tracking-[0.2em] text-cool-gray mb-2">SETUP GUIDE &bull; v1.0.0</p>
-        <h1 class="font-serif-logo text-2xl text-factory-light-gray mb-2">Getting Dhi Running in &lt; 10 Minutes</h1>
-        <p class="text-[11px] text-cool-gray max-w-2xl leading-relaxed">
-            Everything runs on your machine — no cloud, no API costs, no data leaving your control. You need Docker Desktop and a Telegram bot token. That's it.
-        </p>
-        <div class="mt-5 flex flex-wrap gap-2 font-mono text-[8px]">
-            <span class="border border-graphite px-2 py-1 text-cool-gray">Docker Desktop</span>
-            <span class="border border-graphite px-2 py-1 text-cool-gray">Git</span>
-            <span class="border border-graphite px-2 py-1 text-cool-gray">8GB RAM min</span>
-            <span class="border border-graphite px-2 py-1 text-cool-gray">~6GB disk</span>
-            <span class="border border-code-orange px-2 py-1 text-code-orange">Telegram account (for bot)</span>
-        </div>
-    </div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-    <!-- Steps -->
-    <main class="flex-1">
-
-        <!-- Step 1: Clone -->
-        <div class="border-b border-graphite grid grid-cols-1 md:grid-cols-3">
-            <div class="p-6 px-8 border-r border-graphite">
-                <p class="step-num mb-1">01 / CLONE</p>
-                <h2 class="font-serif-logo text-lg text-factory-light-gray mb-2">Clone the Repo</h2>
-                <p class="text-[10px] text-cool-gray leading-relaxed">Get the project onto your machine.</p>
+        <!-- Left Sidebar TOC -->
+        <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24 space-y-1 text-xs font-mono">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3">On This Page</p>
+                <a href="#step-1" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">01 / Clone Repo</a>
+                <a href="#step-2" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">02 / Configure .env</a>
+                <a href="#step-3" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">03 / Start Stack</a>
+                <a href="#step-4" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">04 / Feed Smriti</a>
+                <a href="#step-5" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">05 / Query &amp; Ask</a>
+                <a href="#stack" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">Stack Reference</a>
+                <a href="#troubleshooting" class="block py-1.5 px-3 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5 hover:text-saffron-500 transition-colors">Troubleshooting</a>
             </div>
-            <div class="col-span-2 p-6 px-8">
-                <div class="code-block p-3 overflow-x-auto">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Terminal</p>
-                    <code class="text-[10px] text-code-orange whitespace-pre">git clone https://github.com/shashank101-aiml/rag-knowledge-engine.git
-cd rag-knowledge-engine</code>
-                </div>
-            </div>
-        </div>
+        </aside>
 
-        <!-- Step 2: Configure .env -->
-        <div class="border-b border-graphite grid grid-cols-1 md:grid-cols-3">
-            <div class="p-6 px-8 border-r border-graphite">
-                <p class="step-num mb-1">02 / CONFIGURE</p>
-                <h2 class="font-serif-logo text-lg text-factory-light-gray mb-2">Set Up Your .env</h2>
-                <p class="text-[10px] text-cool-gray leading-relaxed">
-                    Two things are required: your Obsidian vault path (where Dhi writes notes) and your Telegram bot token. Create a bot at <span class="text-code-orange">@BotFather</span> on Telegram first.
+        <!-- Main Guide Content -->
+        <main class="lg:col-span-9 space-y-10">
+            <!-- Header -->
+            <div class="pb-8 border-b border-zinc-200 dark:border-white/10">
+                <p class="font-mono text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">SETUP GUIDE &bull; v1.0.0</p>
+                <h1 class="font-serif text-4xl sm:text-5xl text-zinc-900 dark:text-white mb-3">Getting Smriti Running in &lt; 10 Minutes</h1>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                    Everything runs on your machine &mdash; no vendor lock-in, full ownership of your Obsidian notes. You need Docker Desktop, an OpenRouter API key, and a Telegram bot token.
                 </p>
-            </div>
-            <div class="col-span-2 p-6 px-8 space-y-3">
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Terminal</p>
-                    <code class="text-[10px] text-code-orange">cp .env.example .env</code>
-                </div>
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">.env — Required Variables</p>
-                    <code class="text-[10px] whitespace-pre"><span class="text-cool-gray"># Path to your local Obsidian vault</span>
-<span class="text-factory-light-gray">OBSIDIAN_VAULT_PATH</span>=<span class="text-code-orange">/absolute/path/to/your/vault</span>
-
-<span class="text-cool-gray"># Telegram bot token from @BotFather</span>
-<span class="text-factory-light-gray">TELEGRAM_BOT_TOKEN</span>=<span class="text-code-orange">123456:ABC-your-token-here</span>
-
-<span class="text-cool-gray"># Your Telegram user ID (so only you can use it)</span>
-<span class="text-factory-light-gray">TELEGRAM_ALLOWED_USER_ID</span>=<span class="text-code-orange">123456789</span></code>
-                </div>
-                <div class="border border-graphite p-3 text-[9px] text-cool-gray">
-                    <span class="text-code-orange">TIP</span> &mdash; Find your Telegram user ID by messaging <span class="text-code-orange">@userinfobot</span>.
+                <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
+                    <span class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400">Docker Desktop</span>
+                    <span class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400">Git</span>
+                    <span class="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400">8GB RAM min</span>
+                    <span class="px-2.5 py-1 rounded-lg border border-saffron-500/30 bg-saffron-500/10 text-saffron-600 dark:text-saffron-400">Telegram Bot Token</span>
                 </div>
             </div>
-        </div>
 
-        <!-- Step 3: Start Services -->
-        <div class="border-b border-graphite grid grid-cols-1 md:grid-cols-3">
-            <div class="p-6 px-8 border-r border-graphite">
-                <p class="step-num mb-1">03 / LAUNCH</p>
-                <h2 class="font-serif-logo text-lg text-factory-light-gray mb-2">Start All Services</h2>
-                <p class="text-[10px] text-cool-gray leading-relaxed mb-4">One command starts the full stack.</p>
-                <div class="space-y-1 font-mono text-[8px] text-cool-gray">
-                    <div class="flex justify-between border-b border-graphite pb-1 mb-1">
-                        <span>Service</span><span>Port</span>
+            <!-- Step 1 -->
+            <section id="step-1" class="space-y-4">
+                <div>
+                    <p class="font-mono text-xs text-saffron-500 mb-1">01 / CLONE</p>
+                    <h2 class="font-serif text-2xl text-zinc-900 dark:text-white">Clone the Repository</h2>
+                </div>
+                <div class="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden">
+                    <div class="px-4 py-2 border-b border-white/10 flex justify-between items-center text-[11px] font-mono text-zinc-400">
+                        <span>TERMINAL</span>
+                        <button class="copy-btn hover:text-saffron-400 transition-colors" data-copy="git clone https://github.com/shashank101-aiml/rag-knowledge-engine.git&#10;cd rag-knowledge-engine">COPY</button>
                     </div>
-                    <div class="flex justify-between"><span>FastAPI (backend)</span><span class="text-graphite">:8000</span></div>
-                    <div class="flex justify-between"><span>OpenSearch</span><span class="text-graphite">:9200</span></div>
-                    <div class="flex justify-between"><span>PostgreSQL</span><span class="text-graphite">:5432</span></div>
-                    <div class="flex justify-between"><span>Airflow</span><span class="text-graphite">:8080</span></div>
-                    <div class="flex justify-between"><span>Langfuse</span><span class="text-graphite">:3000</span></div>
-                    <div class="flex justify-between"><span>Telegram Bot</span><span class="text-graphite">long-poll</span></div>
+                    <pre class="p-4 text-xs font-mono text-saffron-400 overflow-x-auto"><code>git clone https://github.com/shashank101-aiml/rag-knowledge-engine.git
+cd rag-knowledge-engine</code></pre>
                 </div>
-            </div>
-            <div class="col-span-2 p-6 px-8 space-y-3">
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Terminal</p>
-                    <code class="text-[10px] text-code-orange">docker compose up -d</code>
-                </div>
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Verify everything is healthy</p>
-                    <code class="text-[10px] whitespace-pre"><span class="text-cool-gray">$</span> <span class="text-code-orange">docker compose ps</span>
+            </section>
 
-<span class="text-cool-gray">NAME              STATUS</span>
-dhi-api           <span class="text-green-400">healthy</span>
-dhi-opensearch    <span class="text-green-400">healthy</span>
-dhi-postgres      <span class="text-green-400">healthy</span>
-dhi-airflow       <span class="text-green-400">healthy</span>
-dhi-langfuse      <span class="text-green-400">healthy</span>
-dhi-telegram-bot  <span class="text-green-400">running</span></code>
+            <!-- Step 2 -->
+            <section id="step-2" class="space-y-4">
+                <div>
+                    <p class="font-mono text-xs text-saffron-500 mb-1">02 / CONFIGURE</p>
+                    <h2 class="font-serif text-2xl text-zinc-900 dark:text-white">Configure Your <code class="font-mono text-lg">.env</code></h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                        Set your local Obsidian vault path (where Smriti writes notes), OpenRouter API key, and Telegram bot token from <span class="text-saffron-500 font-mono">@BotFather</span>.
+                    </p>
                 </div>
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">API health check</p>
-                    <code class="text-[10px] text-code-orange">curl http://localhost:8000/health</code>
-                </div>
-            </div>
-        </div>
+                <div class="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden">
+                    <div class="px-4 py-2 border-b border-white/10 flex justify-between items-center text-[11px] font-mono text-zinc-400">
+                        <span>.env &mdash; REQUIRED VARIABLES</span>
+                        <button class="copy-btn hover:text-saffron-400 transition-colors" data-copy="OBSIDIAN_VAULT_PATH=/absolute/path/to/your/vault&#10;OPENROUTER_API_KEY=sk-or-your-key&#10;TELEGRAM_BOT_TOKEN=123456:ABC-your-token-here">COPY</button>
+                    </div>
+                    <pre class="p-4 text-xs font-mono overflow-x-auto leading-relaxed"><code><span class="text-zinc-500"># Path to your local Obsidian vault</span>
+<span class="text-zinc-200">OBSIDIAN_VAULT_PATH</span>=<span class="text-saffron-400">/absolute/path/to/your/vault</span>
 
-        <!-- Step 4: Ingest Content -->
-        <div class="border-b border-graphite grid grid-cols-1 md:grid-cols-3">
-            <div class="p-6 px-8 border-r border-graphite">
-                <p class="step-num mb-1">04 / INGEST</p>
-                <h2 class="font-serif-logo text-lg text-factory-light-gray mb-2">Feed Your Brain</h2>
-                <p class="text-[10px] text-cool-gray leading-relaxed">
-                    Three ways to ingest content. All end up in OpenSearch and your Obsidian vault as linked Markdown notes.
-                </p>
-            </div>
-            <div class="col-span-2 p-6 px-8 space-y-3">
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Option A — Telegram (recommended, from your phone)</p>
-                    <code class="text-[10px] whitespace-pre"><span class="text-cool-gray">Send any of these to @YourDhiBot:</span>
-<span class="text-code-orange">https://youtube.com/watch?v=...</span>   <span class="text-cool-gray"># YouTube transcript</span>
-<span class="text-code-orange">https://example.com/article</span>       <span class="text-cool-gray"># Web article</span>
-<span class="text-code-orange">Any raw text or note</span>              <span class="text-cool-gray"># Plain thought</span></code>
+<span class="text-zinc-500"># OpenRouter API key (for embeddings &amp; LLM answers)</span>
+<span class="text-zinc-200">OPENROUTER_API_KEY</span>=<span class="text-saffron-400">sk-or-your-key</span>
+
+<span class="text-zinc-500"># Telegram bot token from @BotFather</span>
+<span class="text-zinc-200">TELEGRAM_BOT_TOKEN</span>=<span class="text-saffron-400">123456:ABC-your-token-here</span></code></pre>
                 </div>
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Option B — Chrome Extension (one-click from browser)</p>
-                    <code class="text-[10px] whitespace-pre"><span class="text-cool-gray">1. Load</span> <span class="text-code-orange">chrome-extension/</span> <span class="text-cool-gray">folder in Chrome (Developer Mode)</span>
-<span class="text-cool-gray">2. Click the Dhi icon on any page or YouTube video</span>
-<span class="text-cool-gray">3. Desktop notification confirms when saved</span></code>
+            </section>
+
+            <!-- Step 3 -->
+            <section id="step-3" class="space-y-4">
+                <div>
+                    <p class="font-mono text-xs text-saffron-500 mb-1">03 / LAUNCH</p>
+                    <h2 class="font-serif text-2xl text-zinc-900 dark:text-white">Start All Services</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">One command launches FastAPI, OpenSearch, PostgreSQL, Airflow, Langfuse, and the Telegram bot.</p>
                 </div>
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Option C — Direct API</p>
-                    <code class="text-[10px] text-code-orange whitespace-pre">curl -X POST http://localhost:8000/api/ingest \
+                <div class="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden">
+                    <div class="px-4 py-2 border-b border-white/10 flex justify-between items-center text-[11px] font-mono text-zinc-400">
+                        <span>TERMINAL</span>
+                        <button class="copy-btn hover:text-saffron-400 transition-colors" data-copy="docker compose up -d">COPY</button>
+                    </div>
+                    <pre class="p-4 text-xs font-mono text-saffron-400 overflow-x-auto"><code>docker compose up -d</code></pre>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+                    <div class="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 flex justify-between"><span>FastAPI</span><span class="text-saffron-500">:8000</span></div>
+                    <div class="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 flex justify-between"><span>OpenSearch</span><span class="text-saffron-500">:9200</span></div>
+                    <div class="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 flex justify-between"><span>PostgreSQL</span><span class="text-saffron-500">:5432</span></div>
+                    <div class="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 flex justify-between"><span>Airflow</span><span class="text-saffron-500">:8080</span></div>
+                    <div class="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 flex justify-between"><span>Langfuse</span><span class="text-saffron-500">:3001</span></div>
+                    <div class="p-3 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 flex justify-between"><span>Telegram Bot</span><span class="text-emerald-500">polling</span></div>
+                </div>
+            </section>
+
+            <!-- Step 4 -->
+            <section id="step-4" class="space-y-4">
+                <div>
+                    <p class="font-mono text-xs text-saffron-500 mb-1">04 / INGEST</p>
+                    <h2 class="font-serif text-2xl text-zinc-900 dark:text-white">Feed Smriti</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Three ways to capture content into OpenSearch and your Obsidian vault.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70">
+                        <p class="font-mono text-[11px] text-saffron-500 mb-2">OPTION A &mdash; TELEGRAM</p>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Send any YouTube link, article URL, or quick thought to <span class="font-mono text-zinc-900 dark:text-zinc-200">@YourSmritiBot</span> from your phone.</p>
+                    </div>
+                    <div class="p-5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70">
+                        <p class="font-mono text-[11px] text-saffron-500 mb-2">OPTION B &mdash; CHROME EXTENSION</p>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Load <code class="font-mono text-zinc-900 dark:text-zinc-200">chrome-extension/</code> in Chrome Developer Mode, then click the Smriti icon on any page.</p>
+                    </div>
+                </div>
+                <div class="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden">
+                    <div class="px-4 py-2 border-b border-white/10 flex justify-between items-center text-[11px] font-mono text-zinc-400">
+                        <span>OPTION C &mdash; DIRECT API</span>
+                        <button class="copy-btn hover:text-saffron-400 transition-colors" data-copy='curl -X POST http://localhost:8000/api/ingest -H "Content-Type: application/json" -d "{\"url\": \"https://youtu.be/...\"}"'>COPY</button>
+                    </div>
+                    <pre class="p-4 text-xs font-mono text-saffron-400 overflow-x-auto"><code>curl -X POST http://localhost:8000/api/ingest \
   -H "Content-Type: application/json" \
-  -d '{"source_url": "https://youtu.be/...", "content_type": "youtube"}'</code>
+  -d '{"url": "https://youtu.be/..."}'</code></pre>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Step 5: Query -->
-        <div class="border-b border-graphite grid grid-cols-1 md:grid-cols-3">
-            <div class="p-6 px-8 border-r border-graphite">
-                <p class="step-num mb-1">05 / QUERY</p>
-                <h2 class="font-serif-logo text-lg text-factory-light-gray mb-2">Ask Your Brain</h2>
-                <p class="text-[10px] text-cool-gray leading-relaxed">
-                    The <code class="text-code-orange">/ask</code> endpoint uses hybrid BM25 + vector search with RRF fusion, then generates a grounded answer using Llama 3.1 via OpenRouter.
-                </p>
-            </div>
-            <div class="col-span-2 p-6 px-8 space-y-3">
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">POST /ask</p>
-                    <code class="text-[10px] whitespace-pre"><span class="text-code-orange">curl</span> -X POST http://localhost:8000/ask \
-  -H <span class="text-cool-gray">"Content-Type: application/json"</span> \
-  -d <span class="text-cool-gray">'{
+            <!-- Step 5 -->
+            <section id="step-5" class="space-y-4">
+                <div>
+                    <p class="font-mono text-xs text-saffron-500 mb-1">05 / QUERY</p>
+                    <h2 class="font-serif text-2xl text-zinc-900 dark:text-white">Ask Smriti</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Hybrid BM25 + vector kNN search fused with RRF, generating grounded answers with source citations.</p>
+                </div>
+                <div class="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 overflow-hidden">
+                    <div class="px-4 py-2 border-b border-white/10 flex justify-between items-center text-[11px] font-mono text-zinc-400">
+                        <span>POST /ask</span>
+                        <button class="copy-btn hover:text-saffron-400 transition-colors" data-copy='curl -X POST http://localhost:8000/ask -H "Content-Type: application/json" -d "{\"question\": \"What did the video say about attention mechanisms?\", \"top_k\": 5}"'>COPY</button>
+                    </div>
+                    <pre class="p-4 text-xs font-mono text-zinc-200 overflow-x-auto"><code><span class="text-saffron-400">curl</span> -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{
     "question": "What did the video say about attention mechanisms?",
     "top_k": 5
-  }'</span></code>
+  }'</code></pre>
                 </div>
-                <div class="code-block p-3">
-                    <p class="text-[9px] text-cool-gray mb-2 uppercase tracking-wider">Response</p>
-                    <code class="text-[10px] whitespace-pre"><span class="text-cool-gray">{
-  "answer": "</span><span class="text-factory-light-gray">The video explains that attention is all you need... [src:yt_dQw4w]</span><span class="text-cool-gray">",
-  "sources": [{ "title": "</span><span class="text-code-orange">Transformers Explained</span><span class="text-cool-gray">", "score": 0.94 }],
-  "latency_ms": </span><span class="text-code-orange">1620</span><span class="text-cool-gray">
-}</span></code>
-                </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Stack Reference -->
-        <div class="border-b border-graphite">
-            <div class="p-3 px-6 border-b border-graphite">
-                <h3 class="font-display-wide tracking-widest uppercase text-[10px] text-factory-light-gray font-bold">STACK REFERENCE</h3>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4">
-                <div class="p-5 border-r border-graphite border-b md:border-b-0">
-                    <p class="text-code-orange font-mono text-[8px] mb-2 uppercase tracking-wider">INGESTION</p>
-                    <div class="space-y-1 font-mono text-[9px] text-cool-gray">
-                        <p>yt_fetcher.py</p>
-                        <p class="text-graphite pl-2">youtube-transcript-api</p>
-                        <p>universal_ingest.py</p>
-                        <p class="text-graphite pl-2">pymupdf, trafilatura</p>
-                        <p class="text-graphite pl-2">python-docx</p>
+            <!-- Stack Reference -->
+            <section id="stack" class="space-y-4 pt-4 border-t border-zinc-200 dark:border-white/10">
+                <h2 class="font-serif text-2xl text-zinc-900 dark:text-white">Stack Reference</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+                    <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 space-y-1">
+                        <p class="text-saffron-500 text-[10px] mb-2">INGESTION</p>
+                        <p>yt_fetcher.py <span class="text-zinc-500">&mdash; youtube-transcript-api, yt-dlp</span></p>
+                        <p>universal_ingest.py <span class="text-zinc-500">&mdash; pymupdf, trafilatura</span></p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 space-y-1">
+                        <p class="text-saffron-500 text-[10px] mb-2">STORAGE &amp; RETRIEVAL</p>
+                        <p>OpenSearch <span class="text-zinc-500">&mdash; BM25 + kNN + RRF</span></p>
+                        <p>Obsidian Vault <span class="text-zinc-500">&mdash; Markdown + Wikilinks</span></p>
                     </div>
                 </div>
-                <div class="p-5 border-r border-graphite border-b md:border-b-0">
-                    <p class="text-code-orange font-mono text-[8px] mb-2 uppercase tracking-wider">STORAGE</p>
-                    <div class="space-y-1 font-mono text-[9px] text-cool-gray">
-                        <p>PostgreSQL 16</p>
-                        <p class="text-graphite pl-2">documents, chunks</p>
-                        <p>OpenSearch</p>
-                        <p class="text-graphite pl-2">BM25 + 768d kNN</p>
-                        <p>Obsidian Vault</p>
-                        <p class="text-graphite pl-2">Markdown + Wikilinks</p>
-                    </div>
-                </div>
-                <div class="p-5 border-r border-graphite">
-                    <p class="text-code-orange font-mono text-[8px] mb-2 uppercase tracking-wider">RETRIEVAL</p>
-                    <div class="space-y-1 font-mono text-[9px] text-cool-gray">
-                        <p>LlamaIndex</p>
-                        <p class="text-graphite pl-2">Hybrid BM25 + vector</p>
-                        <p class="text-graphite pl-2">RRF fusion</p>
-                        <p>asyncpg</p>
-                        <p class="text-graphite pl-2">async DB ops</p>
-                    </div>
-                </div>
-                <div class="p-5">
-                    <p class="text-code-orange font-mono text-[8px] mb-2 uppercase tracking-wider">INTERFACES</p>
-                    <div class="space-y-1 font-mono text-[9px] text-cool-gray">
-                        <p>FastAPI</p>
-                        <p class="text-graphite pl-2">/api/ingest, /ask</p>
-                        <p>Telegram Bot</p>
-                        <p class="text-graphite pl-2">telegram_bot.py</p>
-                        <p>Chrome Extension</p>
-                        <p class="text-graphite pl-2">one-click capture</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Troubleshooting -->
-        <div class="border-b border-graphite">
-            <div class="p-3 px-6 border-b border-graphite">
-                <h3 class="font-display-wide tracking-widest uppercase text-[10px] text-factory-light-gray font-bold">TROUBLESHOOTING</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2">
-                <div class="p-5 border-r border-b border-graphite">
-                    <details>
-                        <summary class="flex justify-between items-center font-mono text-[9px] text-factory-light-gray uppercase tracking-wider">
-                            <span>OpenSearch fails to start</span><span class="chevron text-cool-gray">&rsaquo;</span>
-                        </summary>
-                        <div class="mt-3 code-block p-3 text-[9px] font-mono text-cool-gray">
-                            Raise the virtual memory limit:<br><br>
-                            <span class="text-code-orange">sysctl -w vm.max_map_count=262144</span>
-                        </div>
-                    </details>
-                </div>
-                <div class="p-5 border-b border-graphite">
-                    <details>
-                        <summary class="flex justify-between items-center font-mono text-[9px] text-factory-light-gray uppercase tracking-wider">
-                            <span>Telegram bot not responding</span><span class="chevron text-cool-gray">&rsaquo;</span>
-                        </summary>
-                        <div class="mt-3 text-[9px] font-mono text-cool-gray">
-                            Check the token and your allowed user ID in <span class="text-code-orange">.env</span>, then restart:<br><br>
-                            <span class="text-code-orange">docker compose restart dhi-telegram-bot</span>
-                        </div>
-                    </details>
-                </div>
-                <div class="p-5 border-r border-graphite">
-                    <details>
-                        <summary class="flex justify-between items-center font-mono text-[9px] text-factory-light-gray uppercase tracking-wider">
-                            <span>Ingest silently fails</span><span class="chevron text-cool-gray">&rsaquo;</span>
-                        </summary>
-                        <div class="mt-3 text-[9px] font-mono text-cool-gray">
-                            Check the API logs for the real error:<br><br>
-                            <span class="text-code-orange">docker compose logs dhi-api --tail 50</span>
-                        </div>
-                    </details>
-                </div>
-                <div class="p-5">
-                    <details>
-                        <summary class="flex justify-between items-center font-mono text-[9px] text-factory-light-gray uppercase tracking-wider">
-                            <span>Notes not appearing in Obsidian</span><span class="chevron text-cool-gray">&rsaquo;</span>
-                        </summary>
-                        <div class="mt-3 text-[9px] font-mono text-cool-gray">
-                            Verify the vault path in <span class="text-code-orange">.env</span> is the absolute path. The Docker container mounts it as a volume — the directory must exist before <span class="text-code-orange">docker compose up</span>.
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </div>
-    </main>
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="space-y-3 pt-4 border-t border-zinc-200 dark:border-white/10">
+                <h2 class="font-serif text-2xl text-zinc-900 dark:text-white mb-2">Troubleshooting</h2>
+                <details class="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70">
+                    <summary class="flex justify-between items-center text-xs font-mono font-medium">
+                        <span>OpenSearch fails to start (virtual memory limit)</span>
+                        <span class="chevron text-zinc-400">&rsaquo;</span>
+                    </summary>
+                    <p class="mt-3 text-xs font-mono text-saffron-500">sysctl -w vm.max_map_count=262144</p>
+                </details>
+                <details class="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70">
+                    <summary class="flex justify-between items-center text-xs font-mono font-medium">
+                        <span>Telegram bot not responding</span>
+                        <span class="chevron text-zinc-400">&rsaquo;</span>
+                    </summary>
+                    <p class="mt-3 text-xs font-mono text-zinc-500">Verify <span class="text-saffron-500">TELEGRAM_BOT_TOKEN</span> in <span class="text-saffron-500">.env</span>, then run: <span class="text-saffron-500">docker compose restart telegram-bot</span></p>
+                </details>
+                <details class="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70">
+                    <summary class="flex justify-between items-center text-xs font-mono font-medium">
+                        <span>Check FastAPI backend logs</span>
+                        <span class="chevron text-zinc-400">&rsaquo;</span>
+                    </summary>
+                    <p class="mt-3 text-xs font-mono text-saffron-500">docker compose logs fastapi-app --tail 50</p>
+                </details>
+            </section>
+        </main>
+    </div>
 
     <!-- Footer -->
-    <footer class="border-t border-graphite text-[9px] tracking-widest text-cool-gray uppercase font-mono font-light">
-        <div class="p-3 px-6 border-b border-graphite">
-            <span>BUILT WITH: FASTAPI &bull; OPENSEARCH &bull; POSTGRESQL &bull; AIRFLOW &bull; LLAMAINDEX &bull; LANGFUSE &bull; DOCKER</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-6">
-            <div class="col-span-2 p-3 px-6 border-b md:border-b-0 border-graphite md:border-r">DHI (&#x927;&#x940;) v1.0.0</div>
-            <div class="col-span-2 p-3 px-6 border-b md:border-b-0 border-graphite md:border-r md:text-center">
-                <a href="https://github.com/shashank101-aiml" target="_blank" class="hover:text-white transition-colors">shashank101-aiml &nearr;</a>
-            </div>
-            <div class="col-span-2 p-3 px-6 text-center md:text-right opacity-80">MIT LICENSE &middot; 2026</div>
+    <footer class="border-t border-zinc-200 dark:border-white/[0.08] bg-white/60 dark:bg-obsidian-950/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+            <div>SMRITI (&#x0938;&#x094D;&#x092E;&#x0943;&#x0924;&#x093F;) &bull; v1.0.0</div>
+            <a href="https://github.com/shashank101-aiml" target="_blank" rel="noopener" class="text-zinc-700 dark:text-zinc-300 hover:text-saffron-500 transition-colors">shashank101-aiml &nearr;</a>
+            <div>MIT LICENSE &middot; 2026</div>
         </div>
     </footer>
 
-</div>
+    <script>
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('smriti-theme') === 'light') htmlEl.classList.remove('dark');
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('smriti-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                await navigator.clipboard.writeText(btn.dataset.copy);
+                const prev = btn.textContent;
+                btn.textContent = 'COPIED ✓';
+                btn.classList.add('text-emerald-400');
+                setTimeout(() => {
+                    btn.textContent = prev;
+                    btn.classList.remove('text-emerald-400');
+                }, 1600);
+            });
+        });
+    </script>
 </body>
 </html>

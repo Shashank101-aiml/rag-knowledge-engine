@@ -1,350 +1,417 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhi Second Brain</title>
+    <title>Smriti (&#x0938;&#x094D;&#x092E;&#x0943;&#x0924;&#x093F;) &mdash; Your Living Second Brain</title>
+    <meta name="description" content="Smriti is an open-source, local-first RAG Second Brain. Capture YouTube videos, PDFs, articles, and thoughts into your Obsidian vault and query them with grounded AI answers.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        'factory-black': '#020202',
-                        'factory-light-gray': '#eeeeee',
-                        'faded-silver': '#fafafa',
-                        'cool-gray': '#b8b3b0',
-                        'graphite': '#3d3a39',
-                        'ash-gray': '#a49d9a',
-                        'code-orange': '#ef6f2e',
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0c0d11',
+                            800: '#13151b',
+                            700: '#1d2029',
+                        },
+                        saffron: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
                     },
                     fontFamily: {
-                        'serif-logo': ['"DM Serif Display"', 'serif'],
-                        'display-wide': ['"Space Grotesk"', 'sans-serif'],
-                        'mono': ['"JetBrains Mono"', 'monospace'],
-                        'body': ['"Inter"', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     }
                 }
             }
         }
     </script>
     <style>
-        :root {
-            color-scheme: dark;
-        }
         body {
-            background-color: theme('colors.factory-black');
-            color: theme('colors.factory-light-gray');
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         }
-        
-        /* Subtle background texture */
-        .texture-bg {
-            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
-            opacity: 0.2;
-            pointer-events: none;
-            position: fixed;
-            inset: 0;
-            z-index: 0;
+        .bg-grid-dark {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
         }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .bg-grid-light {
+            background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
         }
-        ::-webkit-scrollbar-track {
-            background: theme('colors.factory-black');
+        .hero-glow {
+            background: radial-gradient(60% 50% at 50% 0%, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.03) 45%, transparent 100%);
         }
-        ::-webkit-scrollbar-thumb {
-            background: theme('colors.graphite');
-            border-radius: 4px;
+        .node-pulse {
+            animation: nodePulse 3s ease-in-out infinite;
         }
+        @keyframes nodePulse {
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        .flow-dash {
+            stroke-dasharray: 6 6;
+            animation: dashMove 18s linear infinite;
+        }
+        @keyframes dashMove {
+            to { stroke-dashoffset: -120; }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        .dark ::-webkit-scrollbar-track { background: #070709; }
+        .dark ::-webkit-scrollbar-thumb { background: #262934; border-radius: 9999px; }
     </style>
 </head>
-<body class="font-body antialiased min-h-screen flex flex-col relative">
-    
-    <div class="texture-bg"></div>
+<body class="bg-[#fafaf9] text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 antialiased selection:bg-saffron-500/25 selection:text-saffron-500 transition-colors duration-300">
 
-    <!-- Main Wrapper to squeeze the body -->
-    <div class="max-w-[1200px] mx-auto w-full min-h-screen border-x border-graphite flex flex-col relative z-10 bg-factory-black shadow-2xl shadow-black">
+    <!-- Background Grid + Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-grid-light dark:bg-grid-dark"></div>
+    <div class="fixed inset-x-0 top-0 h-[560px] pointer-events-none z-0 hero-glow"></div>
 
-    <!-- Top Navigation -->
-    <nav class="w-full border-b border-graphite grid grid-cols-6 uppercase tracking-widest text-[9px] text-cool-gray relative z-10 font-mono">
-        <div class="col-span-1 border-r border-graphite p-3 px-6 flex items-center">
-            <h1 class="font-serif-logo text-xl normal-case text-factory-light-gray leading-none tracking-normal">
-                DHI<br>AGENT
-            </h1>
-        </div>
-        <div class="col-span-1 border-r border-graphite p-3 px-6 flex items-center hover:text-white cursor-pointer">
-            DOCS
-        </div>
-        <a href="setup.html" class="col-span-1 border-r border-graphite p-3 px-6 flex items-center hover:text-white cursor-pointer transition-colors">
-            TUTORIAL
-        </a>
-        <div class="col-span-2 border-r border-graphite p-3 px-6 flex items-center hover:text-white cursor-pointer">
-            <a href="https://github.com/shashank101-aiml/rag-knowledge-engine" target="_blank" class="flex items-center gap-3 hover:text-white transition-colors w-full">
-                SOCIALS &nbsp;&nbsp;&nbsp;
-                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#fafaf9]/80 dark:bg-obsidian-950/75 border-b border-zinc-200/80 dark:border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-saffron-400 to-orange-600 flex items-center justify-center text-obsidian-950 font-serif text-lg font-bold shadow-lg shadow-saffron-500/20 group-hover:scale-105 transition-transform">
+                    &#x0938;&#x094D;
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-2xl tracking-tight text-zinc-900 dark:text-white">Smriti</span>
+                    <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500 hidden sm:inline">&#x0938;&#x094D;&#x092E;&#x0943;&#x0924;&#x093F;</span>
+                </div>
             </a>
-        </div>
-        <div class="col-span-1 p-3 px-6 flex items-center justify-between">
-            <span>THEME</span>
-            <div class="w-6 h-3 rounded-full border border-graphite flex items-center px-[1px]">
-                <div class="w-2 h-2 rounded-full bg-factory-light-gray"></div>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-600 dark:text-zinc-400">
+                <a href="#showcase" class="hover:text-zinc-900 dark:hover:text-white transition-colors">How it Works</a>
+                <a href="#features" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Features</a>
+                <a href="#architecture" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Architecture</a>
+                <a href="setup.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Setup Guide</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button id="theme-toggle" aria-label="Toggle theme" class="p-2 rounded-lg border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors">
+                    <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="https://github.com/shashank101-aiml/rag-knowledge-engine" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/[0.04] hover:bg-zinc-50 dark:hover:bg-white/[0.08] transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span class="hidden sm:inline">GitHub</span>
+                </a>
+                <a href="setup.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-saffron-500 hover:bg-saffron-400 text-obsidian-950 transition-colors shadow-sm shadow-saffron-500/20">
+                    Get Started
+                </a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Hero Content -->
-    <main class="flex-1 flex flex-col items-center justify-center text-center px-4 py-8 relative z-10">
-        
-        <p class="uppercase tracking-[0.2em] text-[8px] text-cool-gray font-mono mb-3 font-light">
-            OPEN SOURCE &bull; MIT LICENSE &bull; RUNS LOCAL
-        </p>
-
-        <h2 class="font-display-wide text-3xl md:text-[3rem] font-bold tracking-[0.1em] mb-4 leading-[1.1] max-w-3xl text-factory-light-gray transform scale-x-110">
-            <i>&#x927;&#x940;</i> &mdash; YOUR LIVING<br>SECOND BRAIN.
-        </h2>
-
-        <p class="font-serif text-[11px] md:text-xs text-cool-gray max-w-lg mb-8 leading-relaxed font-light opacity-90">
-            Dhi (&#x927;&#x940;) is Sanskrit for higher intellect. Send it a YouTube link, a PDF, or a raw thought via Telegram &mdash; it ingests, chunks, embeds, and links everything into your Obsidian vault. Then ask anything in natural language.
-        </p>
-
-        <div class="w-full max-w-lg text-left space-y-3 font-mono text-[9px]">
-            <!-- Step 1 -->
-            <div>
-                <div class="flex justify-between items-end mb-1 uppercase tracking-widest text-cool-gray">
-                    <span>1. PULL &amp; START</span>
-                    <button class="hover:text-white transition-colors cursor-pointer" onclick="navigator.clipboard.writeText('curl -O https://raw.githubusercontent.com/shashank101-aiml/rag-knowledge-engine/main/docker-compose.yml && docker compose up -d')">COPY</button>
-                </div>
-                <div class="bg-[#040404] border border-graphite p-2 flex items-center overflow-x-auto">
-                    <code class="text-code-orange whitespace-nowrap font-light">
-                        curl -O https://raw.githubusercontent.com/shashank101-aiml/rag-knowledge-engine/main/docker-compose.yml &amp;&amp; docker compose up -d
-                    </code>
-                </div>
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-saffron-500/30 bg-saffron-500/10 text-saffron-600 dark:text-saffron-400 text-[11px] font-mono uppercase tracking-widest mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-saffron-500 animate-pulse"></span>
+                Open Source &bull; MIT License &bull; Local-First RAG
             </div>
 
-            <!-- Step 2 -->
-            <div>
-                <div class="flex justify-between items-end mb-1 uppercase tracking-widest text-cool-gray">
-                    <span>2. SET VAULT PATH &amp; TELEGRAM TOKEN</span>
-                    <a href="setup.html" class="hover:text-white transition-colors cursor-pointer">GUIDE &nearr;</a>
-                </div>
-                <div class="bg-[#040404] border border-graphite p-2 flex items-center">
-                    <code class="text-code-orange font-light">
-                        Edit .env &rarr; set OBSIDIAN_VAULT_PATH &amp; TELEGRAM_BOT_TOKEN
-                    </code>
-                </div>
-            </div>
-            
-            <p class="text-center uppercase tracking-[0.2em] text-[8px] text-graphite mt-4 font-bold">
-                REQUIRES DOCKER DESKTOP &bull; RUNS FULLY LOCAL &bull; ZERO CLOUD
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.25rem] leading-[1.03] tracking-tight text-zinc-900 dark:text-white max-w-4xl mx-auto mb-6">
+                <span class="italic text-saffron-500">Smriti</span> &mdash; Your Living<br>Second Brain.
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                <strong class="text-zinc-900 dark:text-zinc-200 font-medium">Smriti (&#x0938;&#x094D;&#x092E;&#x0943;&#x0924;&#x093F;)</strong> is Sanskrit for <em>that which is remembered</em>. Send a YouTube link, PDF, web article, or raw thought via Telegram or Chrome &mdash; Smriti parses, embeds, and wikilinks everything into your Obsidian vault for grounded, cited answers.
             </p>
-        </div>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+                <a href="setup.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-saffron-500 hover:bg-saffron-400 text-obsidian-950 font-semibold text-sm transition-all shadow-lg shadow-saffron-500/20">
+                    Launch in &lt; 10 Minutes
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="https://github.com/shashank101-aiml/rag-knowledge-engine" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-white/[0.03] hover:bg-zinc-50 dark:hover:bg-white/[0.07] text-sm font-medium transition-colors">
+                    Explore Source Code
+                </a>
+            </div>
+
+            <!-- Quick-Start Terminal Card -->
+            <div class="max-w-2xl mx-auto text-left rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/90 shadow-xl shadow-black/5 dark:shadow-black/40 overflow-hidden">
+                <div class="px-4 py-2.5 border-b border-zinc-200 dark:border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                        <span class="ml-1 uppercase tracking-wider">Quick Start</span>
+                    </div>
+                    <button id="copy-quickstart" class="inline-flex items-center gap-1.5 text-zinc-500 hover:text-saffron-500 transition-colors cursor-pointer">
+                        <span>COPY</span>
+                    </button>
+                </div>
+                <div class="p-4 font-mono text-xs overflow-x-auto space-y-2">
+                    <div class="text-saffron-600 dark:text-saffron-400 whitespace-nowrap">
+                        <span class="text-zinc-400 select-none">$ </span>git clone https://github.com/shashank101-aiml/rag-knowledge-engine.git &amp;&amp; cd rag-knowledge-engine
+                    </div>
+                    <div class="text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                        <span class="text-zinc-400 select-none">$ </span>cp .env.example .env &amp;&amp; docker compose up -d
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Showcase -->
+        <section id="showcase" class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                <!-- Interactive Terminal Preview -->
+                <div class="lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-white/10 bg-zinc-950 text-zinc-100 p-5 sm:p-6 flex flex-col shadow-2xl shadow-black/20">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3.5 mb-5">
+                        <div class="flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            SMRITI_PIPELINE
+                        </div>
+                        <div class="inline-flex rounded-lg bg-white/5 p-0.5 text-[11px] font-mono">
+                            <button data-tab="ingest" class="tab-btn px-3 py-1 rounded-md bg-saffron-500 text-obsidian-950 font-semibold transition-colors">Ingest</button>
+                            <button data-tab="ask" class="tab-btn px-3 py-1 rounded-md text-zinc-400 hover:text-white transition-colors">Ask /ask</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Ingest -->
+                    <div id="panel-ingest" class="font-mono text-xs space-y-3 flex-1 flex flex-col">
+                        <p class="text-zinc-200"><span class="text-saffron-400">&rsaquo;</span> smriti ingest https://youtu.be/attention-is-all-you-need</p>
+                        <div class="space-y-2 pt-2 text-[11px]">
+                            <div class="terminal-step flex items-center justify-between py-1.5 px-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
+                                <span class="text-zinc-300"><span class="text-emerald-400 mr-2">&#10003;</span>yt_transcript_fetch</span>
+                                <span class="text-zinc-500">1.1s</span>
+                            </div>
+                            <div class="terminal-step flex items-center justify-between py-1.5 px-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
+                                <span class="text-zinc-300"><span class="text-emerald-400 mr-2">&#10003;</span>semantic_chunk_and_embed (2048d)</span>
+                                <span class="text-zinc-500">0.7s</span>
+                            </div>
+                            <div class="terminal-step flex items-center justify-between py-1.5 px-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
+                                <span class="text-zinc-300"><span class="text-emerald-400 mr-2">&#10003;</span>opensearch_hybrid_index (BM25 + kNN)</span>
+                                <span class="text-zinc-500">0.3s</span>
+                            </div>
+                            <div class="terminal-step flex items-center justify-between py-1.5 px-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
+                                <span class="text-zinc-300"><span class="text-emerald-400 mr-2">&#10003;</span>obsidian_write_markdown &amp; inject_wikilinks</span>
+                                <span class="text-zinc-500">0.2s</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 flex items-center justify-between text-[11px] text-emerald-400 border-t border-white/10">
+                            <span>Saved to vault/youtube/attention-mechanisms.md</span>
+                            <span class="text-zinc-500">2.3s total</span>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Ask -->
+                    <div id="panel-ask" class="hidden font-mono text-xs space-y-3 flex-1 flex flex-col">
+                        <p class="text-zinc-200"><span class="text-saffron-400">&rsaquo;</span> POST /ask &mdash; "How does RRF improve retrieval over pure vector search?"</p>
+                        <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 leading-relaxed font-sans text-xs">
+                            Reciprocal Rank Fusion combines exact lexical matches from <span class="text-saffron-400">BM25</span> (for technical jargon, acronyms, and function names) with semantic similarity from <span class="text-saffron-400">kNN embeddings</span>, scoring each chunk by its rank across both lists without needing score normalization.
+                            <div class="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                                <span class="px-2 py-0.5 rounded-full bg-saffron-500/15 text-saffron-400 border border-saffron-500/30">[Hybrid Search Notes]</span>
+                                <span class="px-2 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">[OpenSearch RRF Guide]</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 flex items-center justify-between text-[11px] text-zinc-400 border-t border-white/10">
+                            <span>Grounded in 5 chunks &bull; Traced in Langfuse</span>
+                            <span class="text-emerald-400">1.4s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Flow Visualization -->
+                <div class="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/90 p-5 sm:p-6 flex flex-col justify-between shadow-xl shadow-black/5 dark:shadow-black/30">
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-1">Knowledge Graph</p>
+                        <h2 class="font-serif text-2xl text-zinc-900 dark:text-white mb-2">Capture Once. Recall Forever.</h2>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Every link, PDF, and thought flows into a unified local memory you own as plain Markdown.
+                        </p>
+                    </div>
+
+                    <div class="my-5">
+                        <svg viewBox="0 0 360 210" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Connecting paths -->
+                            <path d="M84 42 C 130 42, 130 105, 165 105" stroke="currentColor" class="text-saffron-500/50 flow-dash" stroke-width="1.5"/>
+                            <path d="M84 105 L 165 105" stroke="currentColor" class="text-saffron-500/50 flow-dash" stroke-width="1.5"/>
+                            <path d="M84 168 C 130 168, 130 105, 165 105" stroke="currentColor" class="text-saffron-500/50 flow-dash" stroke-width="1.5"/>
+                            <path d="M215 105 C 245 105, 250 62, 276 62" stroke="currentColor" class="text-emerald-500/50 flow-dash" stroke-width="1.5"/>
+                            <path d="M215 105 C 245 105, 250 148, 276 148" stroke="currentColor" class="text-emerald-500/50 flow-dash" stroke-width="1.5"/>
+
+                            <!-- Input Nodes -->
+                            <rect x="8" y="24" width="76" height="36" rx="10" class="fill-zinc-100 dark:fill-white/5 stroke-zinc-300 dark:stroke-white/15"/>
+                            <text x="46" y="46" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300 text-[10px] font-mono">Telegram</text>
+
+                            <rect x="8" y="87" width="76" height="36" rx="10" class="fill-zinc-100 dark:fill-white/5 stroke-zinc-300 dark:stroke-white/15"/>
+                            <text x="46" y="109" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300 text-[10px] font-mono">Chrome Ext</text>
+
+                            <rect x="8" y="150" width="76" height="36" rx="10" class="fill-zinc-100 dark:fill-white/5 stroke-zinc-300 dark:stroke-white/15"/>
+                            <text x="46" y="172" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300 text-[10px] font-mono">PDF / Web</text>
+
+                            <!-- Core Smriti Hub -->
+                            <g class="node-pulse" style="transform-origin: 190px 105px;">
+                                <circle cx="190" cy="105" r="30" class="fill-saffron-500/15 stroke-saffron-500" stroke-width="1.5"/>
+                            </g>
+                            <text x="190" y="102" text-anchor="middle" class="fill-saffron-600 dark:fill-saffron-400 text-[12px] font-serif font-bold">Smriti</text>
+                            <text x="190" y="115" text-anchor="middle" class="fill-zinc-500 text-[8px] font-mono">HYBRID RAG</text>
+
+                            <!-- Output Nodes -->
+                            <rect x="276" y="44" width="76" height="36" rx="10" class="fill-emerald-500/10 stroke-emerald-500/40"/>
+                            <text x="314" y="66" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-mono">Obsidian</text>
+
+                            <rect x="276" y="130" width="76" height="36" rx="10" class="fill-emerald-500/10 stroke-emerald-500/40"/>
+                            <text x="314" y="152" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-mono">AI &amp; MCP</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-3 border-t border-zinc-200 dark:border-white/[0.08] text-center">
+                        <div>
+                            <p class="font-mono text-sm font-semibold text-zinc-900 dark:text-white">BM25+kNN</p>
+                            <p class="text-[10px] text-zinc-500">RRF Hybrid</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-sm font-semibold text-zinc-900 dark:text-white">100%</p>
+                            <p class="text-[10px] text-zinc-500">Local Vault</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-sm font-semibold text-zinc-900 dark:text-white">MCP</p>
+                            <p class="text-[10px] text-zinc-500">Claude / Cursor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features" class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-2">Capabilities</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-zinc-900 dark:text-white">Everything you consume, instantly searchable.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 hover:border-saffron-500/40 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center text-saffron-500 mb-4 font-mono text-xs">01</div>
+                    <h3 class="font-semibold text-base text-zinc-900 dark:text-white mb-2">Universal Ingestion</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        YouTube transcripts, PDFs, web articles, and Word docs &mdash; one FastAPI background pipeline extracts, cleans, and indexes them automatically.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 hover:border-saffron-500/40 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center text-saffron-500 mb-4 font-mono text-xs">02</div>
+                    <h3 class="font-semibold text-base text-zinc-900 dark:text-white mb-2">Obsidian-Native Vault</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Every ingested item is stored as clean Markdown with frontmatter and auto-injected <code class="font-mono text-xs text-saffron-600 dark:text-saffron-400">[[Wikilinks]]</code> connecting related concepts.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 hover:border-saffron-500/40 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center text-saffron-500 mb-4 font-mono text-xs">03</div>
+                    <h3 class="font-semibold text-base text-zinc-900 dark:text-white mb-2">Hybrid BM25 + Vector Search</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        OpenSearch combines exact keyword retrieval with high-dimensional semantic embeddings via Reciprocal Rank Fusion (RRF).
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 hover:border-saffron-500/40 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center text-saffron-500 mb-4 font-mono text-xs">04</div>
+                    <h3 class="font-semibold text-base text-zinc-900 dark:text-white mb-2">Telegram Bot (@SmritiBot)</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Forward any link or raw thought from your phone. Smriti ingests URLs into your vault and appends quick thoughts to your Daily Note.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 hover:border-saffron-500/40 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center text-saffron-500 mb-4 font-mono text-xs">05</div>
+                    <h3 class="font-semibold text-base text-zinc-900 dark:text-white mb-2">Chrome Side Panel</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        One-click page capture and a built-in glassmorphic side-panel chat to query your Smriti knowledge base right beside any webpage.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 hover:border-saffron-500/40 transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center text-saffron-500 mb-4 font-mono text-xs">06</div>
+                    <h3 class="font-semibold text-base text-zinc-900 dark:text-white mb-2">MCP Server &amp; Langfuse</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Expose <code class="font-mono text-xs text-saffron-600 dark:text-saffron-400">search_memory</code> and <code class="font-mono text-xs text-saffron-600 dark:text-saffron-400">save_note</code> to Claude &amp; Cursor, with full Langfuse tracing on every query.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Stack Strip -->
+        <section id="architecture" class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
+            <div class="rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-obsidian-900/70 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-saffron-600 dark:text-saffron-400 mb-1.5">Built With Open Infrastructure</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-zinc-900 dark:text-white">Zero vendor lock-in. Inspect every layer.</h3>
+                </div>
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">FastAPI</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">OpenSearch</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">PostgreSQL 16</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">Airflow</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">Langfuse</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">MCP</span>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- See It In Action -->
-    <section class="border-t border-graphite relative z-10">
-        <div class="p-2 px-6 border-b border-graphite">
-            <h3 class="font-display-wide tracking-widest uppercase text-[10px] text-factory-light-gray font-bold">SEE IT IN ACTION</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 h-[260px]">
-            <!-- Terminal Panel -->
-            <div class="p-4 border-r border-graphite">
-                <div class="border border-graphite p-3 bg-[#080808] font-mono text-[8px] text-cool-gray h-full flex flex-col font-light">
-                    <div class="flex gap-1.5 mb-3 border-b border-graphite pb-2">
-                        <div class="w-1.5 h-1.5 rounded-full bg-graphite"></div>
-                        <div class="w-1.5 h-1.5 rounded-full bg-graphite"></div>
-                        <div class="w-1.5 h-1.5 rounded-full bg-graphite"></div>
-                        <span class="ml-1 text-graphite tracking-widest">DHI_TERMINAL</span>
-                    </div>
-                    <p class="terminal-line opacity-0 transition-opacity duration-100 mb-2 text-factory-light-gray"><span class="text-code-orange">&rsaquo;</span> ingest https://youtu.be/dQw4w9WgXcQ</p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">yt_transcript_fetch</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">chunk_and_embed</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">opensearch_index</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">obsidian_write_md</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">inject_wikilinks</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">1.2s</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">0.8s</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">0.3s</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">0.1s</p>
-                            <p class="terminal-line opacity-0 transition-opacity duration-100 text-cool-gray">0.2s</p>
-                        </div>
-                    </div>
-                    <p class="terminal-line opacity-0 transition-opacity duration-100 mt-auto text-factory-light-gray">Ready. <span class="animate-pulse">_</span></p>
-                </div>
-            </div>
-            <!-- ASCII Brain Panel -->
-            <div class="p-4 bg-[#040404] relative overflow-hidden flex flex-col items-end justify-end h-full">
-                <!-- ASCII Brain Art -->
-                <pre class="font-mono text-[3px] md:text-[4px] leading-[3px] md:leading-[4px] text-inherit whitespace-pre absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-0 select-none pointer-events-none opacity-40">
-████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
-████████████████████████████████████████████████████████████████████████████████▓▓██▒▒░░░░░░░░░░░░░░░░░░▒▒▒▒▓▓██████████████████████████████████████████████████████████████
-██████████████████████████████████████████████████████████████████████████▒▒░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░▓▓████████████████████████████████████████████████████████
-████████████████████████████████████████████████████████████████████▒▒░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░▓▓████████████████████████████████████████████████████
-████████████████████████████████████████████████████████████████░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▓▓▒▒▒▒▒▒▒▒▒▒░░░░██████████████████████████████████████████████████
-████████████████████████████████████████████████████████████▒▒░░▒▒▒▒▒▒▒▒▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒░░▓▓██████████████████████████████████████████████
-████████████████████████████████████████████████████████▓▓░░▒▒▒▒▒▒▒▒▓▓▒▒▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒░░▓▓████████████████████████████████████████████
-██████████████████████████████████████████████████████▒▒░░▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓░░░░░░░░    ░░░░░░░░░░░░    ░░░░░░░░░░▓▓▓▓▓▓▓▓▒▒▒▒▒▒░░████████████████████████████████████████████
-████████████████████████████████████████████████████░░░░▒▒▒▒▒▒▒▒▓▓▓▓▓▓▒▒░░░░░░░░      ░░░░░░░░░░░░  ░░░░░░░░░░░░░░▒▒▓▓▓▓▓▓▓▓▒▒▒▒░░██████████████████████████████████████████
-██████████████████████████████████████████████████▒▒░░▒▒▒▒▒▒▓▓▓▓▓▓░░░░░░░░░░▒▒░░░░      ░░░░░░░░░░      ░░░░░░░░░░░░░░░░▓▓▓▓▒▒▒▒▒▒░░████████████████████████████████████████
-████████████████████████████████████████████████▓▓░░▒▒▒▒▓▓▓▓▓▓▒▒░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░  ░░▒▒▒▒░░░░      ░░▒▒░░▒▒▒▒░░░░░░░░▓▓▒▒▒▒▒▒░░▒▒██████████████████████████████████████
-████████████████████████████████████████████████░░░░▒▒▓▓▓▓▓▓▓▓  ░░░░░░▒▒▒▒▒▒▓▓▒▒░░▒▒░░░░▒▒▓▓░░░░░░░░░░░░░░▒▒░░▒▒▓▓▒▒░░░░░░░░▒▒▒▒▒▒▒▒░░██████████████████████████████████████
-██████████████████████████████████████████████░░░░▒▒▓▓▓▓▓▓▒▒░░░░░░░░░░░░░░░░▒▒░░▒▒▒▒▒▒▒▒▒▒░░▒▒▒▒▒▒░░▒▒▒▒░░▓▓▒▒░░░░░░░░░░      ▒▒▒▒▒▒▒▒▒▒████████████████████████████████████
-██████████████████████████████████████████████░░▒▒▓▓▓▓▓▓▒▒░░▒▒▒▒▒▒░░      ░░░░▒▒▒▒░░▒▒▓▓░░▒▒▓▓▓▓▒▒░░▒▒░░░░▒▒▓▓▓▓▒▒▒▒▒▒░░      ░░▒▒▒▒▒▒░░████████████████████████████████████
-████████████████████████████████████████████░░░░▒▒▒▒▓▓▓▓░░▓▓▓▓░░░░░░░░░░░░░░▒▒▒▒░░▒▒▒▒▒▒░░▒▒░░▒▒▒▒░░░░░░░░░░░░▒▒▒▒░░░░░░        ▒▒▒▒▒▒░░▓▓██████████████████████████████████
-████████████████████████████████████████████░░▒▒▒▒▓▓▒▒░░░░▓▓░░▒▒▒▒▒▒▒▒░░  ░░░░  ░░▒▒▒▒░░▒▒▓▓▒▒░░░░    ░░░░░░░░░░░░▒▒▒▒░░░░  ░░  ░░▒▒▒▒▒▒░░██████████████████████████████████
-██████████████████████████████████████████░░░░▒▒▓▓▓▓░░░░░░▒▒▒▒▓▓▒▒▒▒▒▒░░▒▒▒▒░░  ░░░░░░▒▒▓▓▒▒▒▒░░  ░░      ░░░░░░▒▒▓▓▓▓▒▒░░░░▒▒░░▒▒░░▒▒▒▒░░██████████████████████████████████
-██████████████████████████████████████████  ▒▒▒▒▓▓▒▒░░░░░░░░▓▓▓▓▒▒░░░░░░▒▒░░        ░░▒▒▒▒░░░░░░▒▒░░░░░░░░░░░░▒▒░░░░▒▒▓▓▒▒░░▒▒▒▒░░░░▓▓▒▒░░██████████████████████████████████
-██████████████████████████████████████████░░▒▒▓▓▓▓░░░░░░░░▒▒▓▓▒▒░░░░░░░░░░░░▒▒░░    ░░░░▒▒▒▒▒▒░░▒▒░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▓▓░░░░▒▒░░░░▒▒▒▒░░██████████████████████████████████
-████████████████████████████████████████▓▓░░▒▒▓▓▓▓▒▒      ░░▒▒░░░░▒▒░░▒▒▒▒▒▒▒▒░░  ░░  ░░▓▓▒▒░░▒▒▓▓░░▒▒▒▒▒▒░░░░▒▒▓▓▒▒▓▓░░▒▒▓▓░░▒▒▒▒▒▒░░▒▒▒▒▒▒████████████████████████████████
-██████████████████████████████████████████░░▒▒▓▓▓▓░░      ░░▒▒░░▒▒░░░░░░▒▒▒▒░░░░  ░░░░▒▒▓▓▒▒░░▓▓▓▓▒▒▒▒▓▓▓▓▓▓▓▓▒▒░░▓▓▓▓▓▓▒▒▓▓▒▒░░░░▒▒░░▒▒▒▒▒▒████████████████████████████████
-████████████████████████████████████████▒▒░░▒▒▓▓▓▓░░      ░░▒▒▒▒▒▒░░      ░░▒▒▒▒░░░░▒▒▓▓▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒██▒▒▓▓▒▒▒▒▒▒▒▒░░░░▒▒▒▒▒▒▒▒████████████████████████████████
-████████████████████████████████████████░░░░▒▒▓▓▓▓    ░░░░▒▒▒▒▒▒▒▒░░░░    ░░▒▒▒▒▒▒░░▓▓▓▓▓▓▒▒▒▒▓▓▒▒▓▓▒▒▓▓▓▓▒▒  ▒▒▓▓▒▒██▓▓▒▒▒▒▒▒░░▒▒░░░░▒▒▒▒▒▒████████████████████████████████
-██████████████████████████████████████████░░▒▒▓▓▓▓░░░░▓▓░░▓▓░░▓▓░░▒▒░░▒▒░░▒▒▒▒▒▒▒▒░░▓▓░░▒▒▒▒░░▒▒░░▒▒▒▒░░░░░░▒▒▓▓▓▓▒▒▓▓▓▓▒▒░░▒▒░░      ▒▒░░▒▒████████████████████████████████
-████████████████████████████████████████▒▒░░▒▒▓▓▓▓░░▒▒▓▓▒▒▓▓▒▒▒▒▒▒░░▒▒▒▒▒▒▒▒▓▓░░░░▒▒▓▓░░░░▒▒░░        ░░░░▓▓▓▓▒▒▓▓▒▒▒▒▓▓▒▒░░▒▒░░      ▒▒░░▒▒████████████████████████████████
-████████████████████████████████████████▒▒░░▒▒▓▓▓▓░░░░▒▒▒▒▒▒▓▓▒▒▓▓░░▒▒▒▒▒▒▒▒▒▒▒▒  ░░░░░░░░        ░░▒▒▓▓▓▓▒▒▒▒▒▒▓▓▒▒▒▒▓▓▒▒░░░░        ░░░░▒▒████████████████████████████████
-████████████████████████████████████████░░▒▒▓▓▓▓▓▓░░░░▒▒▓▓▒▒▓▓▒▒▓▓▒▒▒▒▓▓▒▒▒▒░░░░    ░░░░░░▒▒▒▒░░░░▒▒▒▒▒▒▒▒▒▒░░▓▓▓▓▓▓░░▒▒░░░░░░        ▒▒░░██████████████████████████████████
-████████████████████████████████████████░░▒▒▓▓▓▓▓▓▓▓░░░░▒▒▒▒▒▒▒▒▓▓▓▓░░▒▒▒▒░░        ░░▓▓▒▒▒▒▒▒▒▒░░░░░░░░░░░░▓▓▓▓▓▓▒▒░░░░    ░░░░░░░░░░▒▒░░▓▓████████████████████████████████
-████████████████████████████████████████░░▒▒▓▓▓▓▓▓▓▓░░▒▒░░░░▒▒▓▓▓▓▓▓▓▓░░░░      ░░░░▒▒▓▓▓▓▒▒░░░░░░    ░░░░▓▓▓▓▒▒▒▒▒▒░░        ░░░░░░▒▒▒▒░░██████████████████████████████████
-██████████████████████████████████████▓▓▒▒▓▓▓▓▓▓▓▓▓▓██░░░░▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒  ░░▒▒▒▒░░▒▒▒▒░░░░▒▒░░░░░░░░▒▒▓▓▓▓▒▒░░▓▓░░▓▓░░░░░░░░▒▒░░▓▓▒▒▒▒░░██████████████████████████████████
-██████████████████████████████████████▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓██▒▒▒▒░░▒▒▒▒░░▒▒░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░▒▒▓▓▓▓▓▓░░▓▓▒▒▒▒░░▒▒▒▒░░░░▓▓▓▓▒▒▒▒░░██████████████████████████████████
-████████████████████████████████████████▒▒▓▓▓▓▓▓▓▓██████▓▓████▓▓▓▓████▓▓▓▓░░▒▒░░▒▒▓▓▓▓▓▓▒▒▒▒▒▒▒▒░░░░░░░░░░░░▒▒▒▒▓▓░░░░░░▒▒▒▒░░▓▓▓▓▓▓▒▒▒▒▒▒██████████████████████████████████
-████████████████████████████████████████░░▓▓▓▓▓▓▓▓██████████████▓▓████████░░▒▒░░░░░░░░░░    ░░░░▒▒▓▓▓▓▓▓▓▓▒▒▓▓▒▒░░░░░░░░░░▒▒▓▓▓▓▓▓▓▓▒▒▒▒▓▓██████████████████████████████████
-██████████████████████████████████████████▒▒▓▓▓▓▓▓██████████████████████████▒▒░░▒▒▒▒▓▓▒▒░░    ▒▒▒▒▓▓▓▓▓▓▒▒▒▒░░▒▒██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░████████████████████████████████████
-████████████████████████████████████████▓▓▓▓▒▒▓▓▓▓▓▓██████████████████████████▓▓▒▒░░░░░░░░    ░░░░░░░░░░▓▓▓▓████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░████████████████████████████████████
-████████████████████████████████████████▒▒▓▓▓▓▒▒▓▓▓▓▓▓▓▓████████████████████████████▒▒░░        ▒▒▓▓██████▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▓▓████████████████████████████████████
-████████████████████████████████████████▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓████████████████████████████▓▓▓▓▒▒▒▒▒▒▓▓▓▓▓▓▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░██████████████████████████████████████
-██████████████████████████████████████▒▒▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓▓▓▓▓▓██████████████████████████▓▓▒▒▒▒▓▓████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒██████████████████████████████████████
-██████████████████████████████████████▓▓▓▓▓▓▓▓▒▒▒▒▓▓▒▒▓▓▓▓▓▓▓▓████████████████████████▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒████████████████████████████████████████
-██████████████████████████████████████▓▓▓▓▓▓██▒▒░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████████████▓▓▓▓▒▒▓▓▓▓██████▒▒████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒████████████████████████████████████████
-██████████████████████████████████████▒▒▓▓▓▓████░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓██████████████████████▓▓▒▒▓▓▓▓▓▓▓▓██████▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒██████████████████████████████████████████
-██████████████████████████████████████████▓▓▓▓██░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████████▓▓▓▓▓▓▓▓████▓▓▓▓████▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░██████████████████████████████████████████
-██████████████████████████████████████████████▒▒░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████▓▓▓▓██▓▓██▓▓▓▓▓▓▓▓████▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░██████████████████████████████████████████
-██████████████████████████████████████████████░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████▓▓██▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░██████████████████████████████████████████
-██████████████████████████████████████████████░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████████▓▓▓▓██▒▒██░░▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒████████████████████████████████████████
-██████████████████████████████████████████████░░▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████████▓▓▓▓▓▓▓▓▒▒░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░████████████████████████████████████████
-██████████████████████████████████████████████▒▒▓▓░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████████▓▓████▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░████████████████████████████████████████
-████████████████████████████████████████████████▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████▓▓▓▓▓▓▓▓████▓▓▒▒██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒░░██████████████████████████████████████
-████████████████████████████████████████████████▒▒▓▓░░▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████▓▓▓▓▒▒██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓▓████████████████████████████████████
-██████████████████████████████████████████████████▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒░░████████████████████████████████████
-████████████████████████████████████████████████████▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░░░▒▒██████████████████████████████████
-████████████████████████████████████████████████████░░▓▓▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░░░░░██████████████████████████████████
-████████████████████████████████████████████████████░░░░▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░░░░░██████████████████████████████████
-████████████████████████████████████████████████████▒▒░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒░░▒▒░░░░████████████████████████████████
-████████████████████████████████████████████████████▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒▒▒░░░░██████████████████████████████
-██████████████████████████████████████████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒▒▒▒▒░░▒▒████████████████████████████
-████████████████████████████████████████████████████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒▒▒▒▒░░▓▓██████████████████████████
-██████████████████████████████████████████████████████████████▓▓▓▓▒▒▒▒▒▒░░▒▒▒▒░░░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████▓▓▓▓▓▓▓▓▓▓▒▒░░▒▒▒▒▒▒░░░░██████████████████████████
-██████████████████████████████████████████████████████████████████████████████░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████████▓▓▓▓▓▓▓▓▓▓░░░░▒▒▒▒▒▒░░▓▓████████████████████████
-████████████████████████████████████████████████████████████████████████████▒▒  ░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████████▓▓▓▓▓▓▓▓▒▒░░░░▒▒▒▒░░░░████████████████████████
-██████████████████████████████████████████████████████████████████████████▓▓    ░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████████████████▓▓▓▓▓▓▓▓▒▒░░░░▒▒░░░░▓▓██████████████████████
-██████████████████████████████████████████████████████████████████████████    ░░░░░░▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██████████████████████████▓▓▓▓▓▓▓▓▒▒▒▒░░░░▒▒░░░░██████████████████████
-                </pre>
-                <div class="absolute inset-0 bg-gradient-to-t from-factory-black via-transparent to-transparent z-0"></div>
-                <h3 class="font-display-wide font-bold text-[10px] text-[#8fb08d] relative z-10 uppercase tracking-widest mt-auto">DHI AGENT</h3>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="border-t border-graphite relative z-10 bg-factory-black">
-        <div class="p-2 px-6 border-b border-graphite">
-            <h3 class="font-display-wide tracking-widest uppercase text-[10px] text-factory-light-gray font-bold">FEATURES</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3">
-            <!-- Row 1 -->
-            <div class="p-4 md:p-5 border-b md:border-b border-graphite md:border-r">
-                <h4 class="font-serif font-bold text-[10px] uppercase tracking-wider text-factory-light-gray mb-1">UNIVERSAL INGESTION</h4>
-                <p class="font-serif text-[9px] text-cool-gray leading-snug font-light">
-                    YouTube transcripts, PDFs, web articles, Word docs &mdash; one pipeline handles them all. Send a URL via Telegram or Chrome extension and Dhi does the rest.
-                </p>
-            </div>
-            <div class="p-4 md:p-5 border-b md:border-b border-graphite md:border-r">
-                <h4 class="font-serif font-bold text-[10px] uppercase tracking-wider text-factory-light-gray mb-1">OBSIDIAN-NATIVE VAULT</h4>
-                <p class="font-serif text-[9px] text-cool-gray leading-snug font-light">
-                    Every ingested item becomes a Markdown note in your Obsidian vault with auto-injected Wikilinks connecting related ideas across your knowledge graph.
-                </p>
-            </div>
-            <div class="p-4 md:p-5 border-b border-graphite">
-                <h4 class="font-serif font-bold text-[10px] uppercase tracking-wider text-factory-light-gray mb-1">TELEGRAM BOT (DHI)</h4>
-                <p class="font-serif text-[9px] text-cool-gray leading-snug font-light">
-                    Forward any link or thought to @DhiBot from your phone. It ingests the content and confirms back when done. Your brain, in your pocket.
-                </p>
-            </div>
-            <!-- Row 2 -->
-            <div class="p-4 md:p-5 border-b md:border-b-0 border-graphite md:border-r">
-                <h4 class="font-serif font-bold text-[10px] uppercase tracking-wider text-factory-light-gray mb-1">HYBRID SEARCH</h4>
-                <p class="font-serif text-[9px] text-cool-gray leading-snug font-light">
-                    BM25 + 768d vector search on OpenSearch, fused via RRF. Exact keyword matches plus semantic similarity &mdash; in one query against your entire knowledge base.
-                </p>
-            </div>
-            <div class="p-4 md:p-5 border-b md:border-b-0 border-graphite md:border-r">
-                <h4 class="font-serif font-bold text-[10px] uppercase tracking-wider text-factory-light-gray mb-1">CHROME EXTENSION</h4>
-                <p class="font-serif text-[9px] text-cool-gray leading-snug font-light">
-                    One-click capture from any browser tab. Desktop notifications confirm ingestion. Saves web articles and YouTube videos instantly to the pipeline.
-                </p>
-            </div>
-            <div class="p-4 md:p-5 border-b-0 border-graphite">
-                <h4 class="font-serif font-bold text-[10px] uppercase tracking-wider text-factory-light-gray mb-1">GROUNDED ANSWERS</h4>
-                <p class="font-serif text-[9px] text-cool-gray leading-snug font-light">
-                    Ask anything via <code class="text-code-orange text-[8px]">/ask</code>. Llama 3.1 answers using only your ingested notes, citing the exact source. No hallucination, no guessing.
-                </p>
-            </div>
-        </div>
-    </section>
-
     <!-- Footer -->
-    <footer class="border-t border-graphite text-[9px] tracking-widest text-cool-gray uppercase font-mono mt-auto relative z-10 bg-factory-black font-light">
-        <div class="p-3 px-6 border-b border-graphite flex justify-between items-center cursor-pointer hover:text-white transition-colors">
-            <span>MORE DETAILS</span>
-            <span>v</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-6 text-center md:text-left">
-            <div class="col-span-2 p-3 px-6 border-b md:border-b-0 border-graphite md:border-r">
-                DHI (&#x927;&#x940;) v1.0.0
+    <footer class="relative z-10 border-t border-zinc-200 dark:border-white/[0.08] bg-white/60 dark:bg-obsidian-950/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+            <div>SMRITI (&#x0938;&#x094D;&#x092E;&#x0943;&#x0924;&#x093F;) &bull; v1.0.0</div>
+            <div class="flex items-center gap-6">
+                <a href="setup.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Setup Guide</a>
+                <a href="https://github.com/shashank101-aiml/rag-knowledge-engine" target="_blank" rel="noopener" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Repository</a>
+                <a href="https://github.com/shashank101-aiml" target="_blank" rel="noopener" class="text-zinc-700 dark:text-zinc-300 hover:text-saffron-500 transition-colors">shashank101-aiml &nearr;</a>
             </div>
-            <div class="col-span-2 p-3 px-6 border-b md:border-b-0 border-graphite md:border-r md:text-center">
-                <a href="https://github.com/shashank101-aiml" target="_blank" class="hover:text-white transition-colors">shashank101-aiml &nearr;</a>
-            </div>
-            <div class="col-span-2 p-3 px-6 text-center md:text-right opacity-80">
-                MIT LICENSE · 2026
-            </div>
+            <div>MIT LICENSE &middot; 2026</div>
         </div>
     </footer>
 
-    </div> <!-- End Main Wrapper -->
-
-    <!-- Terminal Animation Script -->
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const lines = document.querySelectorAll('.terminal-line');
-            // Delays for each line to appear
-            const delays = [500, 1500, 1600, 1700, 1800, 1900, 3600, 4000, 4100, 7300, 7600, 8500, 9500];
-            
-            function animateTerminal() {
-                // Hide all lines
-                lines.forEach(line => line.classList.add('opacity-0'));
-                
-                // Sequentially reveal them
-                lines.forEach((line, index) => {
-                    setTimeout(() => {
-                        line.classList.remove('opacity-0');
-                    }, delays[index] || (index * 1000));
+        // Theme toggle with persistence
+        const htmlEl = document.documentElement;
+        const savedTheme = localStorage.getItem('smriti-theme');
+        if (savedTheme === 'light') htmlEl.classList.remove('dark');
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('smriti-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Copy quickstart command
+        const copyBtn = document.getElementById('copy-quickstart');
+        copyBtn.addEventListener('click', async () => {
+            const cmd = 'git clone https://github.com/shashank101-aiml/rag-knowledge-engine.git && cd rag-knowledge-engine && cp .env.example .env && docker compose up -d';
+            await navigator.clipboard.writeText(cmd);
+            copyBtn.innerHTML = '<span class="text-emerald-500">COPIED &#10003;</span>';
+            setTimeout(() => { copyBtn.innerHTML = '<span>COPY</span>'; }, 1800);
+        });
+
+        // Interactive showcase tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const panelIngest = document.getElementById('panel-ingest');
+        const panelAsk = document.getElementById('panel-ask');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                tabBtns.forEach(b => {
+                    b.classList.remove('bg-saffron-500', 'text-obsidian-950', 'font-semibold');
+                    b.classList.add('text-zinc-400');
                 });
-                
-                // Restart animation loop after 9 seconds
-                setTimeout(animateTerminal, 9000);
-            }
-            
-            animateTerminal();
+                btn.classList.add('bg-saffron-500', 'text-obsidian-950', 'font-semibold');
+                btn.classList.remove('text-zinc-400');
+                panelIngest.classList.toggle('hidden', target !== 'ingest');
+                panelAsk.classList.toggle('hidden', target !== 'ask');
+            });
         });
     </script>
 </body>

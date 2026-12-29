@@ -25,7 +25,7 @@ async def main():
             chunk_index=0,
             text="Second Brain is a system for organizing your knowledge using Obsidian, FastAPI, and OpenSearch.",
             title="Second Brain Overview",
-            creators=["Arya"],
+            creators=["shashank101-aiml"],
             source_type="article",
             score=1.0
         )

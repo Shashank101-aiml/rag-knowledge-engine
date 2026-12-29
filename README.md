@@ -1,14 +1,14 @@
-# Dhi: A Personal RAG Second Brain
+# Smriti: A Personal RAG Second Brain
 
 > Inspired by Andrej Karpathy's concept of an "LLM Wiki" and the idea of a deeply integrated personal knowledge wiki. 
 
-If you are an individual diving deep into AI, constantly consuming research papers, YouTube tech talks, and long-form articles, you know the struggle: hoarding tabs and saving links to the void. **Dhi** is designed to fix that. 
+If you are an individual diving deep into AI, constantly consuming research papers, YouTube tech talks, and long-form articles, you know the struggle: hoarding tabs and saving links to the void. **Smriti** is designed to fix that. 
 
-It is a frictionless, localized Second Brain. Instead of manually organizing notes, you just send links and files to Dhi via a Telegram bot or a Chrome extension. Dhi parses the content, embeds the knowledge, and saves it permanently into your local Obsidian vault. From there, you can chat with your entire knowledge base using an advanced Hybrid RAG pipeline.
+It is a frictionless, localized Second Brain. Instead of manually organizing notes, you just send links and files to Smriti via a Telegram bot or a Chrome extension. Smriti parses the content, embeds the knowledge, and saves it permanently into your local Obsidian vault. From there, you can chat with your entire knowledge base using an advanced Hybrid RAG pipeline.
 
 ## 🏗️ Architecture
 
-Dhi runs on a containerized, local-first stack, orchestrated by Docker Compose and `uv`.
+Smriti runs on a containerized, local-first stack, orchestrated by Docker Compose and `uv`.
 
 1. **Ingestion Layer (Dual-Strategy Capture):**
    - **Real-Time (FastAPI):** A Telegram Bot (for mobile) and a Chrome Extension (for desktop). The Telegram Bot runs automatically inside the `docker-compose` environment and long-polls for any URLs sent while offline. A FastAPI backend uses `BackgroundTasks` to instantly parse YouTube transcripts (`youtube-transcript-api`), PDFs (`pymupdf`), and web articles (`trafilatura`) without blocking the UI, returning an immediate 200 OK before processing in a background thread.
@@ -36,7 +36,7 @@ Building a reliable AI-agent backend is rarely straightforward. Here are the maj
 
 ### 2. Retrieval Blindspots with Pure Vector Search
 **Problem:** Semantic search is great for concepts, but terrible at retrieving specific technical jargon (e.g., searching for "LoRA", "asyncpg", or precise API keys).
-**Mitigation:** Migrated the entire RAG pipeline from pure vector search to **Hybrid Search** using OpenSearch. By running parallel queries for traditional BM25 keyword matching alongside the kNN vector search, and mathematically fusing them with Reciprocal Rank Fusion (RRF), Dhi now successfully retrieves both conceptual themes and exact technical keywords.
+**Mitigation:** Migrated the entire RAG pipeline from pure vector search to **Hybrid Search** using OpenSearch. By running parallel queries for traditional BM25 keyword matching alongside the kNN vector search, and mathematically fusing them with Reciprocal Rank Fusion (RRF), Smriti now successfully retrieves both conceptual themes and exact technical keywords.
 
 ### 3. Observability and SDK Mismatches
 **Problem:** Debugging LLM prompts locally without a dashboard is a nightmare. We decided to integrate Langfuse via Docker, but the modern Langfuse Python SDK (v4.x) strictly required newer metadata fields that the older self-hosted Langfuse image (v2.x) didn't provide, causing Pydantic validation crashes.
@@ -44,6 +44,6 @@ Building a reliable AI-agent backend is rarely straightforward. Here are the maj
 
 ## 🚀 Final Product
 
-Dhi is a production-ready, locally hosted API that transforms scattered internet artifacts into a queryable, localized intelligence. 
+Smriti is a production-ready, locally hosted API that transforms scattered internet artifacts into a queryable, localized intelligence. 
 
-It is entirely open-source friendly, relying on Postgres, OpenSearch, Langfuse, and standard Markdown. Whether you are building an AI startup, doing academic research, or just trying to organize your digital life, Dhi ensures that nothing you read is ever truly forgotten.
+It is entirely open-source friendly, relying on Postgres, OpenSearch, Langfuse, and standard Markdown. Whether you are building an AI startup, doing academic research, or just trying to organize your digital life, Smriti ensures that nothing you read is ever truly forgotten.

@@ -23,11 +23,11 @@
 
 ### Product Definition
 - [x] Established project architecture (Airflow -> VectorDB -> LlamaIndex -> FastAPI).
-- [x] Defined the Bot Identity: **Dhi**, representing the living intelligence and deep equivalent of Grok trained on your consumed content.
+- [x] Defined the Bot Identity: **Smriti**, representing the living intelligence and deep equivalent of Grok trained on your consumed content.
 
 ## Next Steps
 
-### Telegram Bot (Dhi)
+### Telegram Bot (Smriti)
 - [ ] Create the `telegram_bot.py` script so you can send links and thoughts to your bot from your phone.
 
 ### Retrieval & Generation (Phase 3)

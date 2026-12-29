@@ -12,7 +12,7 @@ from src.rag.retriever import RetrievedChunk
 from langfuse.decorators import observe
 
 
-SYSTEM_PROMPT = """You are Dhi, a personal knowledge assistant.
+SYSTEM_PROMPT = """You are Smriti, a personal knowledge assistant.
 Answer the user's question using ONLY the provided context chunks.
 - Cite sources by referencing the chunk title in [brackets].
 - If the context does not contain enough information to answer, say so honestly.
@@ -65,7 +65,7 @@ Question: {question}"""
             headers={
                 "Authorization": f"Bearer {settings.openrouter_api_key}",
                 "HTTP-Referer": "http://localhost:8000",
-                "X-OpenRouter-Title": "Dhi Second Brain",
+                "X-OpenRouter-Title": "Smriti Second Brain",
                 "Content-Type": "application/json",
             },
             json={

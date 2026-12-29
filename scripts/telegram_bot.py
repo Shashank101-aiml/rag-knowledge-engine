@@ -35,7 +35,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Send a message when the command /start is issued."""
     user = update.effective_user
     await update.message.reply_html(
-        f"Hi {user.mention_html()}! I am **Dhi**, your personal intelligence bot.\n\n"
+        f"Hi {user.mention_html()}! I am **Smriti**, your personal intelligence bot.\n\n"
         "Send me a **URL** and I will ingest it into your knowledge base.\n"
         "Send me **text** and I will append it to today's Daily Note in Obsidian.",
     )
@@ -64,7 +64,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
                         API_URL,
                         json={
                             "url": url,
-                            "tags": ["telegram-bot", "dhi"],
+                            "tags": ["telegram-bot", "smriti"],
                             "telegram_chat_id": update.effective_chat.id,
                             "telegram_bot_token": TELEGRAM_TOKEN,
                         },
@@ -93,7 +93,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         dest_file = dest_dir / f"{today}.md"
         
         # Format the entry
-        entry = f"\n### 📱 Thought from Dhi ({now})\n{text}\n"
+        entry = f"\n### 📱 Thought from Smriti ({now})\n{text}\n"
         
         try:
             with open(dest_file, "a", encoding="utf-8") as f:

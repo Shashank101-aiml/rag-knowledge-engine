@@ -7,7 +7,7 @@ This document explains the concepts and mechanics behind the "Ingestion Layer" o
 ### The Chrome Extension
 The browser extension serves as your primary bridge between the web and your Second Brain.
 *   **`manifest.json`**: The configuration file for the extension. We specified permissions for `activeTab` (to read the current webpage URL), `scripting` (to interact with the page), and `notifications` (for observability). Crucially, we added host permissions for `http://127.0.0.1:8000/*` to allow the extension to bypass browser security and communicate with your local backend.
-*   **`background.js`**: A Service Worker that runs in the background of Chrome. When you trigger the extension (via the context menu "Send to Dhi"), it captures the URL and sends an HTTP POST request to your FastAPI backend. 
+*   **`background.js`**: A Service Worker that runs in the background of Chrome. When you trigger the extension (via the context menu "Send to Smriti"), it captures the URL and sends an HTTP POST request to your FastAPI backend. 
 *   **UI Observability**: To make the ingestion process "frictionless" but not "invisible", we utilized `chrome.notifications.create`. This gives you immediate, native desktop popups telling you if the capture was "Sending...", "Success", or "Failed", allowing you to confidently close the tab without checking your backend logs.
 
 ## 2. API Exposure (`src/routers/ingest.py`)
